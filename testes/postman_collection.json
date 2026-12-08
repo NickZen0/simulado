@@ -1,0 +1,1605 @@
+{
+  "info": {
+    "name": "Simulado - Reservas de Salas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "01. Status sem autenticação (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "status"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "02. Salas sem autenticação (401)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/salas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "salas"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "03. Salas com senha errada (401)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/salas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "salas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "errada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "04. Listar salas vazio (200 [])",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/salas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "salas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "05. Cadastrar sala 1 (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/salas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "salas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Sala de Reuniões 1\",\n  \"localizacao\": \"Bloco A - Segundo andar\",\n  \"capacidade\": 12,\n  \"ativa\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "06. Cadastrar sala 2 (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/salas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "salas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Auditório Principal\",\n  \"localizacao\": \"Bloco B - Térreo\",\n  \"capacidade\": 80,\n  \"ativa\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "07. Cadastrar sala 3 inativa (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/salas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "salas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Laboratório de Informática\",\n  \"localizacao\": \"Bloco C\",\n  \"capacidade\": 30,\n  \"ativa\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "08. Cadastrar sala inválida (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/salas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "salas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"\",\n  \"localizacao\": \"\",\n  \"capacidade\": 0,\n  \"ativa\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "09. Listar salas (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/salas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "salas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "10. Buscar sala 1 (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/salas/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "salas",
+            "1"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "11. Buscar sala inexistente (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/salas/999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "salas",
+            "999"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "12. Buscar sala id inválido (400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/salas/abc",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "salas",
+            "abc"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "13. Cadastrar reserva válida (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"responsavel\": \"Maria da Silva\",\n  \"emailResponsavel\": \"maria.silva@email.com\",\n  \"quantidadeParticipantes\": 10,\n  \"dataHoraInicio\": \"2026-12-10T14:00:00\",\n  \"dataHoraFim\": \"2026-12-10T16:00:00\",\n  \"finalidade\": \"Reunião de planejamento\",\n  \"salaId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "14. Conflito 13-15 (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"responsavel\": \"João\",\n  \"emailResponsavel\": \"joao@email.com\",\n  \"quantidadeParticipantes\": 5,\n  \"dataHoraInicio\": \"2026-12-10T13:00:00\",\n  \"dataHoraFim\": \"2026-12-10T15:00:00\",\n  \"finalidade\": \"Teste\",\n  \"salaId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "15. Conflito 14:30-15:30 (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"responsavel\": \"João\",\n  \"emailResponsavel\": \"joao@email.com\",\n  \"quantidadeParticipantes\": 5,\n  \"dataHoraInicio\": \"2026-12-10T14:30:00\",\n  \"dataHoraFim\": \"2026-12-10T15:30:00\",\n  \"finalidade\": \"Teste\",\n  \"salaId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "16. Conflito 15-17 (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"responsavel\": \"João\",\n  \"emailResponsavel\": \"joao@email.com\",\n  \"quantidadeParticipantes\": 5,\n  \"dataHoraInicio\": \"2026-12-10T15:00:00\",\n  \"dataHoraFim\": \"2026-12-10T17:00:00\",\n  \"finalidade\": \"Teste\",\n  \"salaId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "17. Conflito 14-16 (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"responsavel\": \"João\",\n  \"emailResponsavel\": \"joao@email.com\",\n  \"quantidadeParticipantes\": 5,\n  \"dataHoraInicio\": \"2026-12-10T14:00:00\",\n  \"dataHoraFim\": \"2026-12-10T16:00:00\",\n  \"finalidade\": \"Teste\",\n  \"salaId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "18. Sem conflito 12-14 (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"responsavel\": \"Ana\",\n  \"emailResponsavel\": \"ana@email.com\",\n  \"quantidadeParticipantes\": 5,\n  \"dataHoraInicio\": \"2026-12-10T12:00:00\",\n  \"dataHoraFim\": \"2026-12-10T14:00:00\",\n  \"finalidade\": \"Antes\",\n  \"salaId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "19. Sem conflito 16-18 (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"responsavel\": \"Pedro\",\n  \"emailResponsavel\": \"pedro@email.com\",\n  \"quantidadeParticipantes\": 5,\n  \"dataHoraInicio\": \"2026-12-10T16:00:00\",\n  \"dataHoraFim\": \"2026-12-10T18:00:00\",\n  \"finalidade\": \"Depois\",\n  \"salaId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "20. Capacidade excedida (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"responsavel\": \"João\",\n  \"emailResponsavel\": \"joao@email.com\",\n  \"quantidadeParticipantes\": 13,\n  \"dataHoraInicio\": \"2026-12-11T09:00:00\",\n  \"dataHoraFim\": \"2026-12-11T10:00:00\",\n  \"finalidade\": \"Teste\",\n  \"salaId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "21. Sala inativa (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"responsavel\": \"João\",\n  \"emailResponsavel\": \"joao@email.com\",\n  \"quantidadeParticipantes\": 5,\n  \"dataHoraInicio\": \"2026-12-11T09:00:00\",\n  \"dataHoraFim\": \"2026-12-11T10:00:00\",\n  \"finalidade\": \"Teste\",\n  \"salaId\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "22. Sala inexistente (404)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"responsavel\": \"João\",\n  \"emailResponsavel\": \"joao@email.com\",\n  \"quantidadeParticipantes\": 5,\n  \"dataHoraInicio\": \"2026-12-11T09:00:00\",\n  \"dataHoraFim\": \"2026-12-11T10:00:00\",\n  \"finalidade\": \"Teste\",\n  \"salaId\": 999\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "23. Período inválido (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"responsavel\": \"João\",\n  \"emailResponsavel\": \"joao@email.com\",\n  \"quantidadeParticipantes\": 5,\n  \"dataHoraInicio\": \"2026-12-11T10:00:00\",\n  \"dataHoraFim\": \"2026-12-11T09:00:00\",\n  \"finalidade\": \"Teste\",\n  \"salaId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "24. Dados obrigatórios ausentes (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"responsavel\": \"\",\n  \"emailResponsavel\": \"email-invalido\",\n  \"quantidadeParticipantes\": 0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "25. JSON malformado (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"responsavel\": ",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "26. Listar todas as reservas (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/reservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "27. Filtrar por sala (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/reservas?salaId=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ],
+          "query": [
+            {
+              "key": "salaId",
+              "value": "1"
+            }
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "28. Filtrar por status (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/reservas?status=AGENDADA",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "AGENDADA"
+            }
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "29. Filtrar por sala e status (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/reservas?salaId=1&status=AGENDADA",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ],
+          "query": [
+            {
+              "key": "salaId",
+              "value": "1"
+            },
+            {
+              "key": "status",
+              "value": "AGENDADA"
+            }
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "30. Filtrar sem resultados (200 [])",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/reservas?salaId=2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ],
+          "query": [
+            {
+              "key": "salaId",
+              "value": "2"
+            }
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "31. Filtrar status inválido (400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/reservas?status=XYZ",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "XYZ"
+            }
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "32. Buscar reserva 1 (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/reservas/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas",
+            "1"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "33. Buscar reserva inexistente (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/reservas/999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas",
+            "999"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "34. Atualizar reserva 1 mesmo horário (não conflita consigo) (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reservas/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas",
+            "1"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"responsavel\": \"Maria da Silva\",\n  \"emailResponsavel\": \"maria.silva@email.com\",\n  \"quantidadeParticipantes\": 8,\n  \"dataHoraInicio\": \"2026-12-10T14:00:00\",\n  \"dataHoraFim\": \"2026-12-10T16:00:00\",\n  \"finalidade\": \"Reunião ajustada\",\n  \"salaId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "35. Atualizar reserva 1 conflitando com outra (409)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reservas/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas",
+            "1"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"responsavel\": \"Maria da Silva\",\n  \"emailResponsavel\": \"maria.silva@email.com\",\n  \"quantidadeParticipantes\": 8,\n  \"dataHoraInicio\": \"2026-12-10T13:00:00\",\n  \"dataHoraFim\": \"2026-12-10T15:00:00\",\n  \"finalidade\": \"Conflito\",\n  \"salaId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "36. Atualizar reserva 1 para sala 2 (exemplo do enunciado) (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reservas/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas",
+            "1"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"responsavel\": \"Maria da Silva\",\n  \"emailResponsavel\": \"maria.silva@email.com\",\n  \"quantidadeParticipantes\": 8,\n  \"dataHoraInicio\": \"2026-12-10T15:00:00\",\n  \"dataHoraFim\": \"2026-12-10T17:00:00\",\n  \"finalidade\": \"Reunião de acompanhamento\",\n  \"salaId\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "37. Atualizar reserva inexistente (404)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reservas/999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas",
+            "999"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"responsavel\": \"Maria da Silva\",\n  \"emailResponsavel\": \"maria.silva@email.com\",\n  \"quantidadeParticipantes\": 8,\n  \"dataHoraInicio\": \"2026-12-10T15:00:00\",\n  \"dataHoraFim\": \"2026-12-10T17:00:00\",\n  \"finalidade\": \"X\",\n  \"salaId\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "38. Cancelar reserva 1 (200)",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/reservas/1/cancelamento",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas",
+            "1",
+            "cancelamento"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "39. Cancelar reserva 1 de novo (409)",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/reservas/1/cancelamento",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas",
+            "1",
+            "cancelamento"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "40. Cancelar reserva inexistente (404)",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/reservas/999/cancelamento",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas",
+            "999",
+            "cancelamento"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "41. Nova reserva no horário da cancelada (sala 2) (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/reservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"responsavel\": \"Carlos\",\n  \"emailResponsavel\": \"carlos@email.com\",\n  \"quantidadeParticipantes\": 20,\n  \"dataHoraInicio\": \"2026-12-10T15:00:00\",\n  \"dataHoraFim\": \"2026-12-10T17:00:00\",\n  \"finalidade\": \"Reaproveitando horário\",\n  \"salaId\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "42. Filtrar canceladas (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/reservas?status=CANCELADA",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservas"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "CANCELADA"
+            }
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "43. Método não permitido (405)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/salas/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "salas",
+            "1"
+          ]
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "avaliador"
+            },
+            {
+              "key": "password",
+              "value": "senai123"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

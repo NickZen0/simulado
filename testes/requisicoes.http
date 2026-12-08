@@ -1,0 +1,392 @@
+### Arquivo para IntelliJ HTTP Client / VS Code REST Client
+### Rode na ordem, com o banco vazio
+
+@baseUrl = http://localhost:8080
+
+### 01. Status sem autenticação → esperado 200
+GET {{baseUrl}}/status
+
+### 02. Salas sem autenticação → esperado 401
+GET {{baseUrl}}/salas
+
+### 03. Salas com senha errada → esperado 401
+GET {{baseUrl}}/salas
+Authorization: Basic avaliador errada
+
+### 04. Listar salas vazio → esperado 200 []
+GET {{baseUrl}}/salas
+Authorization: Basic avaliador senai123
+
+### 05. Cadastrar sala 1 → esperado 201
+POST {{baseUrl}}/salas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "nome": "Sala de Reuniões 1",
+  "localizacao": "Bloco A - Segundo andar",
+  "capacidade": 12,
+  "ativa": true
+}
+
+### 06. Cadastrar sala 2 → esperado 201
+POST {{baseUrl}}/salas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "nome": "Auditório Principal",
+  "localizacao": "Bloco B - Térreo",
+  "capacidade": 80,
+  "ativa": true
+}
+
+### 07. Cadastrar sala 3 inativa → esperado 201
+POST {{baseUrl}}/salas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "nome": "Laboratório de Informática",
+  "localizacao": "Bloco C",
+  "capacidade": 30,
+  "ativa": false
+}
+
+### 08. Cadastrar sala inválida → esperado 400
+POST {{baseUrl}}/salas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "nome": "",
+  "localizacao": "",
+  "capacidade": 0,
+  "ativa": true
+}
+
+### 09. Listar salas → esperado 200
+GET {{baseUrl}}/salas
+Authorization: Basic avaliador senai123
+
+### 10. Buscar sala 1 → esperado 200
+GET {{baseUrl}}/salas/1
+Authorization: Basic avaliador senai123
+
+### 11. Buscar sala inexistente → esperado 404
+GET {{baseUrl}}/salas/999
+Authorization: Basic avaliador senai123
+
+### 12. Buscar sala id inválido → esperado 400
+GET {{baseUrl}}/salas/abc
+Authorization: Basic avaliador senai123
+
+### 13. Cadastrar reserva válida → esperado 201
+POST {{baseUrl}}/reservas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "Maria da Silva",
+  "emailResponsavel": "maria.silva@email.com",
+  "quantidadeParticipantes": 10,
+  "dataHoraInicio": "2026-12-10T14:00:00",
+  "dataHoraFim": "2026-12-10T16:00:00",
+  "finalidade": "Reunião de planejamento",
+  "salaId": 1
+}
+
+### 14. Conflito 13-15 → esperado 409
+POST {{baseUrl}}/reservas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "João",
+  "emailResponsavel": "joao@email.com",
+  "quantidadeParticipantes": 5,
+  "dataHoraInicio": "2026-12-10T13:00:00",
+  "dataHoraFim": "2026-12-10T15:00:00",
+  "finalidade": "Teste",
+  "salaId": 1
+}
+
+### 15. Conflito 14:30-15:30 → esperado 409
+POST {{baseUrl}}/reservas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "João",
+  "emailResponsavel": "joao@email.com",
+  "quantidadeParticipantes": 5,
+  "dataHoraInicio": "2026-12-10T14:30:00",
+  "dataHoraFim": "2026-12-10T15:30:00",
+  "finalidade": "Teste",
+  "salaId": 1
+}
+
+### 16. Conflito 15-17 → esperado 409
+POST {{baseUrl}}/reservas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "João",
+  "emailResponsavel": "joao@email.com",
+  "quantidadeParticipantes": 5,
+  "dataHoraInicio": "2026-12-10T15:00:00",
+  "dataHoraFim": "2026-12-10T17:00:00",
+  "finalidade": "Teste",
+  "salaId": 1
+}
+
+### 17. Conflito 14-16 → esperado 409
+POST {{baseUrl}}/reservas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "João",
+  "emailResponsavel": "joao@email.com",
+  "quantidadeParticipantes": 5,
+  "dataHoraInicio": "2026-12-10T14:00:00",
+  "dataHoraFim": "2026-12-10T16:00:00",
+  "finalidade": "Teste",
+  "salaId": 1
+}
+
+### 18. Sem conflito 12-14 → esperado 201
+POST {{baseUrl}}/reservas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "Ana",
+  "emailResponsavel": "ana@email.com",
+  "quantidadeParticipantes": 5,
+  "dataHoraInicio": "2026-12-10T12:00:00",
+  "dataHoraFim": "2026-12-10T14:00:00",
+  "finalidade": "Antes",
+  "salaId": 1
+}
+
+### 19. Sem conflito 16-18 → esperado 201
+POST {{baseUrl}}/reservas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "Pedro",
+  "emailResponsavel": "pedro@email.com",
+  "quantidadeParticipantes": 5,
+  "dataHoraInicio": "2026-12-10T16:00:00",
+  "dataHoraFim": "2026-12-10T18:00:00",
+  "finalidade": "Depois",
+  "salaId": 1
+}
+
+### 20. Capacidade excedida → esperado 422
+POST {{baseUrl}}/reservas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "João",
+  "emailResponsavel": "joao@email.com",
+  "quantidadeParticipantes": 13,
+  "dataHoraInicio": "2026-12-11T09:00:00",
+  "dataHoraFim": "2026-12-11T10:00:00",
+  "finalidade": "Teste",
+  "salaId": 1
+}
+
+### 21. Sala inativa → esperado 422
+POST {{baseUrl}}/reservas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "João",
+  "emailResponsavel": "joao@email.com",
+  "quantidadeParticipantes": 5,
+  "dataHoraInicio": "2026-12-11T09:00:00",
+  "dataHoraFim": "2026-12-11T10:00:00",
+  "finalidade": "Teste",
+  "salaId": 3
+}
+
+### 22. Sala inexistente → esperado 404
+POST {{baseUrl}}/reservas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "João",
+  "emailResponsavel": "joao@email.com",
+  "quantidadeParticipantes": 5,
+  "dataHoraInicio": "2026-12-11T09:00:00",
+  "dataHoraFim": "2026-12-11T10:00:00",
+  "finalidade": "Teste",
+  "salaId": 999
+}
+
+### 23. Período inválido → esperado 400
+POST {{baseUrl}}/reservas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "João",
+  "emailResponsavel": "joao@email.com",
+  "quantidadeParticipantes": 5,
+  "dataHoraInicio": "2026-12-11T10:00:00",
+  "dataHoraFim": "2026-12-11T09:00:00",
+  "finalidade": "Teste",
+  "salaId": 1
+}
+
+### 24. Dados obrigatórios ausentes → esperado 400
+POST {{baseUrl}}/reservas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "",
+  "emailResponsavel": "email-invalido",
+  "quantidadeParticipantes": 0
+}
+
+### 25. JSON malformado → esperado 400
+POST {{baseUrl}}/reservas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{ "responsavel": 
+
+### 26. Listar todas as reservas → esperado 200
+GET {{baseUrl}}/reservas
+Authorization: Basic avaliador senai123
+
+### 27. Filtrar por sala → esperado 200
+GET {{baseUrl}}/reservas?salaId=1
+Authorization: Basic avaliador senai123
+
+### 28. Filtrar por status → esperado 200
+GET {{baseUrl}}/reservas?status=AGENDADA
+Authorization: Basic avaliador senai123
+
+### 29. Filtrar por sala e status → esperado 200
+GET {{baseUrl}}/reservas?salaId=1&status=AGENDADA
+Authorization: Basic avaliador senai123
+
+### 30. Filtrar sem resultados → esperado 200 []
+GET {{baseUrl}}/reservas?salaId=2
+Authorization: Basic avaliador senai123
+
+### 31. Filtrar status inválido → esperado 400
+GET {{baseUrl}}/reservas?status=XYZ
+Authorization: Basic avaliador senai123
+
+### 32. Buscar reserva 1 → esperado 200
+GET {{baseUrl}}/reservas/1
+Authorization: Basic avaliador senai123
+
+### 33. Buscar reserva inexistente → esperado 404
+GET {{baseUrl}}/reservas/999
+Authorization: Basic avaliador senai123
+
+### 34. Atualizar reserva 1 mesmo horário (não conflita consigo) → esperado 200
+PUT {{baseUrl}}/reservas/1
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "Maria da Silva",
+  "emailResponsavel": "maria.silva@email.com",
+  "quantidadeParticipantes": 8,
+  "dataHoraInicio": "2026-12-10T14:00:00",
+  "dataHoraFim": "2026-12-10T16:00:00",
+  "finalidade": "Reunião ajustada",
+  "salaId": 1
+}
+
+### 35. Atualizar reserva 1 conflitando com outra → esperado 409
+PUT {{baseUrl}}/reservas/1
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "Maria da Silva",
+  "emailResponsavel": "maria.silva@email.com",
+  "quantidadeParticipantes": 8,
+  "dataHoraInicio": "2026-12-10T13:00:00",
+  "dataHoraFim": "2026-12-10T15:00:00",
+  "finalidade": "Conflito",
+  "salaId": 1
+}
+
+### 36. Atualizar reserva 1 para sala 2 (exemplo do enunciado) → esperado 200
+PUT {{baseUrl}}/reservas/1
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "Maria da Silva",
+  "emailResponsavel": "maria.silva@email.com",
+  "quantidadeParticipantes": 8,
+  "dataHoraInicio": "2026-12-10T15:00:00",
+  "dataHoraFim": "2026-12-10T17:00:00",
+  "finalidade": "Reunião de acompanhamento",
+  "salaId": 2
+}
+
+### 37. Atualizar reserva inexistente → esperado 404
+PUT {{baseUrl}}/reservas/999
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "Maria da Silva",
+  "emailResponsavel": "maria.silva@email.com",
+  "quantidadeParticipantes": 8,
+  "dataHoraInicio": "2026-12-10T15:00:00",
+  "dataHoraFim": "2026-12-10T17:00:00",
+  "finalidade": "X",
+  "salaId": 2
+}
+
+### 38. Cancelar reserva 1 → esperado 200
+PATCH {{baseUrl}}/reservas/1/cancelamento
+Authorization: Basic avaliador senai123
+
+### 39. Cancelar reserva 1 de novo → esperado 409
+PATCH {{baseUrl}}/reservas/1/cancelamento
+Authorization: Basic avaliador senai123
+
+### 40. Cancelar reserva inexistente → esperado 404
+PATCH {{baseUrl}}/reservas/999/cancelamento
+Authorization: Basic avaliador senai123
+
+### 41. Nova reserva no horário da cancelada (sala 2) → esperado 201
+POST {{baseUrl}}/reservas
+Authorization: Basic avaliador senai123
+Content-Type: application/json
+
+{
+  "responsavel": "Carlos",
+  "emailResponsavel": "carlos@email.com",
+  "quantidadeParticipantes": 20,
+  "dataHoraInicio": "2026-12-10T15:00:00",
+  "dataHoraFim": "2026-12-10T17:00:00",
+  "finalidade": "Reaproveitando horário",
+  "salaId": 2
+}
+
+### 42. Filtrar canceladas → esperado 200
+GET {{baseUrl}}/reservas?status=CANCELADA
+Authorization: Basic avaliador senai123
+
+### 43. Método não permitido → esperado 405
+DELETE {{baseUrl}}/salas/1
+Authorization: Basic avaliador senai123
